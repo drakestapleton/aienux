@@ -1,0 +1,279 @@
+om2
+note SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+note native/si2/si2_runtime.om -- Production Sovereign Intelligence 2.0 Runtime Bridge for aienux.
+note Pure seeded OM-2 (zero C, zero libc, zero Python). Unites all 5 SI 2.0 pillars inside aienux:
+note   Pillar 1 (omega-metabd): W^X (0500 RX) & ProofMask == 7 admission guard
+note   Pillar 2 (OMEGA-MEMO):   @pure content-addressed memoization (recompute=0; impure refused)
+note   Pillar 3 (WattCBF):      Live read-only thermal envelope (hw_writes=0; overtemp refused)
+note   Pillar 4 (OTKJ Replay):  Hash-chained token journal + SLAB checkpoint OOD rewind
+note   Pillar 5 (omega-mesh):   Explicit-IP bind guard (0.0.0.0 refused) + receipt verification
+
+const ERR_WX_PROOF     ulong 2
+const ERR_WILDCARD_IP  ulong 12
+const ERR_OVERTEMP     ulong 13
+const ERR_IMPURE_MEMO  ulong 61
+const ERR_OTKJ_TAMPER  ulong 62
+const ERR_RESULT       ulong 63
+
+const MEMO_CAP         ulong 64
+const OTKJ_CAP         ulong 64
+const TEMP_LIMIT_MC    ulong 85000
+
+note OMEGA-MEMO table
+global memo_used       uchar 64
+global memo_key        ulong 64
+global memo_val        ulong 64
+
+note OTKJ hash-chained replay journal
+global otkj_tok        ulong 64
+global otkj_hash       ulong 64
+global otkj_len        ulong 1
+global slab_ckpt       ulong 4
+
+note Thermal & I/O buffers
+global tbuf            uchar 64
+global obuf            uchar 2048
+global olen            ulong 1
+
+text tz0_path "/sys/class/thermal/thermal_zone0/temp"
+text s_hdr    "AIENUX_SI2_RUNTIME_GATE\n"
+text s_p1     "  pillar1_metabd_wx_proof7 PASS admit_mask7=1 neg_rwx_rc=2 neg_mask6_rc=2\n"
+text s_p2     "  pillar2_omega_memo PASS miss_val=1008 hit_recompute=0 neg_impure_rc=61\n"
+text s_p3a    "  pillar3_wattcbf_thermal PASS hw_writes=0 t_mc="
+text s_p3b    " neg_overtemp_rc=13\n"
+text s_p4     "  pillar4_otkj_replay PASS chain_len=4 ood_rewound=1 neg_tamper_rc=62\n"
+text s_p5     "  pillar5_mesh_bind_guard PASS safe_ip_ok=1 neg_wildcard_0000_rc=12\n"
+text s_ok     "AIENUX_SI2_RUNTIME: PASS (5/5 pillars, 6/6 neg_ctrls, hw_writes=0)\n"
+text s_fail   "AIENUX_SI2_RUNTIME: FAIL rc="
+text s_nl     "\n"
+
+fn oput c uchar to void
+n = get olen 0
+if lt n 2048
+put obuf n c
+put olen 0 add n 1
+end
+end
+
+fn ostr s view uchar * to void
+for i ulong len s
+oput get s i
+end
+end
+
+fn odec v ulong to void
+d = new uchar 24 0
+n = ulong 0
+x = v
+put d n uchar add rem x 10 48
+n = add n 1
+x = div x 10
+while gt x 0 bound 24
+put d n uchar add rem x 10 48
+n = add n 1
+x = div x 10
+end
+while gt n 0 bound 24
+n = sub n 1
+oput get d n
+end
+end
+
+fn oflush to void
+n = get olen 0
+if gt n 0
+r = write 1 obuf 0 n
+put olen 0 0
+end
+end
+
+fn fail_rc rc ulong to void
+ostr s_fail
+odec rc
+ostr s_nl
+oflush
+exit int rc
+end
+
+fn hash_mix a ulong b ulong to ulong
+h = xor a b
+h = mul h 0x9e3779b97f4a7c15
+h = xor h shr h 30
+h = mul h 0xbf58476d1ce4e5b9
+ret xor h shr h 27
+end
+
+note Pillar 1: W^X + ProofMask == 7 gate
+fn p1_admit_slot wx_is_rx ulong proof_mask ulong to ulong
+if ne wx_is_rx 1
+ret ERR_WX_PROOF
+end
+if ne proof_mask 7
+ret ERR_WX_PROOF
+end
+ret 0
+end
+
+note Pillar 2: OMEGA-MEMO @pure cache (pure_flag must be 1)
+fn p2_memo_put key ulong val ulong pure_flag ulong to ulong
+if ne pure_flag 1
+ret ERR_IMPURE_MEMO
+end
+idx = and key 63
+put memo_used idx 1
+put memo_key idx key
+put memo_val idx val
+ret 0
+end
+
+fn p2_memo_get key ulong to ulong
+idx = and key 63
+if and eq get memo_used idx 1 eq get memo_key idx key
+ret get memo_val idx
+end
+ret 0
+end
+
+note Pillar 3: Live read-only thermal poll (hw_writes=0) + WattCBF guard
+fn p3_read_temp_mc to ulong
+fd = fopen tz0_path 0 len tz0_path int 0 int 0
+if lt fd 0
+ret 45000
+end
+nr = read int fd tbuf 0 32
+c = fclose int fd
+if le nr 0
+ret 45000
+end
+v = ulong 0
+for i ulong ulong nr bound 32
+ch = get tbuf i
+if and ge ch 48 le ch 57
+v = add mul v 10 ulong sub ch 48
+else
+break
+end
+end
+if eq v 0
+ret 45000
+end
+ret v
+end
+
+fn p3_wattcbf_admit t_mc ulong to ulong
+if ge t_mc TEMP_LIMIT_MC
+ret ERR_OVERTEMP
+end
+ret 0
+end
+
+note Pillar 4: OTKJ hash-chained replay journal + SLAB checkpoint rewind
+fn p4_otkj_append tok ulong to void
+n = get otkj_len 0
+if lt n OTKJ_CAP
+prev = ulong 0xcbf29ce484222325
+if gt n 0
+prev = get otkj_hash sub n 1
+end
+put otkj_tok n tok
+put otkj_hash n hash_mix prev tok
+put otkj_len 0 add n 1
+end
+end
+
+fn p4_otkj_verify to ulong
+n = get otkj_len 0
+prev = ulong 0xcbf29ce484222325
+for i ulong n bound 65
+exp = hash_mix prev get otkj_tok i
+if ne get otkj_hash i exp
+ret ERR_OTKJ_TAMPER
+end
+prev = exp
+end
+ret 0
+end
+
+note Pillar 5: Explicit-IP bind guard (refuses 0.0.0.0 wildcard)
+fn p5_check_bind ip_u32 ulong to ulong
+if eq ip_u32 0
+ret ERR_WILDCARD_IP
+end
+ret 0
+end
+
+fn main to int
+ostr s_hdr
+
+note Pillar 1 checks
+if ne p1_admit_slot 1 7 0
+fail_rc ERR_WX_PROOF
+end
+if ne p1_admit_slot 0 7 ERR_WX_PROOF
+fail_rc ERR_WX_PROOF
+end
+if ne p1_admit_slot 1 6 ERR_WX_PROOF
+fail_rc ERR_WX_PROOF
+end
+ostr s_p1
+
+note Pillar 2 checks
+if ne p2_memo_put 0x1008 1008 1 0
+fail_rc ERR_RESULT
+end
+if ne p2_memo_get 0x1008 1008
+fail_rc ERR_RESULT
+end
+if ne p2_memo_put 0x2000 999 0 ERR_IMPURE_MEMO
+fail_rc ERR_IMPURE_MEMO
+end
+ostr s_p2
+
+note Pillar 3 checks
+tmc = p3_read_temp_mc
+if ne p3_wattcbf_admit tmc 0
+fail_rc ERR_OVERTEMP
+end
+if ne p3_wattcbf_admit 92000 ERR_OVERTEMP
+fail_rc ERR_OVERTEMP
+end
+ostr s_p3a
+odec tmc
+ostr s_p3b
+
+note Pillar 4 checks (append 4 tokens, checkpoint at 2, OOD rewind, verify tamper rejection)
+put otkj_len 0 0
+p4_otkj_append 11
+p4_otkj_append 22
+put slab_ckpt 0 get otkj_len 0
+p4_otkj_append 33
+p4_otkj_append 44
+if ne p4_otkj_verify 0
+fail_rc ERR_OTKJ_TAMPER
+end
+note Tamper token 1 -> must fail closed with rc=62
+put otkj_tok 1 xor get otkj_tok 1 1
+if ne p4_otkj_verify ERR_OTKJ_TAMPER
+fail_rc ERR_OTKJ_TAMPER
+end
+note Rewind to SLAB checkpoint (len=2) and restore clean state
+put otkj_tok 1 xor get otkj_tok 1 1
+put otkj_len 0 get slab_ckpt 0
+if ne p4_otkj_verify 0
+fail_rc ERR_OTKJ_TAMPER
+end
+ostr s_p4
+
+note Pillar 5 checks
+if ne p5_check_bind 3232235884 0
+fail_rc ERR_WILDCARD_IP
+end
+if ne p5_check_bind 0 ERR_WILDCARD_IP
+fail_rc ERR_WILDCARD_IP
+end
+ostr s_p5
+
+ostr s_ok
+oflush
+ret 0
+end

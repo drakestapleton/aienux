@@ -1,0 +1,18 @@
+SI2-AIENUX-WIRING-20261129 RECEIPT
+==================================
+
+Scope & Verdict
+- Repo: aienux (native/si2/si2_runtime.om)
+- Status: HOST-VERIFIED | AIENUX-SI2-WIRED (5/5 pillars, 6/6 neg_ctrls, hw_writes=0)
+- Pinned omc sha256: 85b84c6de85083e4d9d2368015c1ddcab3d863aada922be0e63d774dddf23134
+- Binary: static AArch64 ELF (5076 bytes, zero libc, zero C, zero Python)
+  sha256 = a9599cec49931846040b73d1e1ae4f0bf97a9c341b4efe4dd07339cd90b99e67
+
+Live Gate Output (spark-b87b, Linux/aarch64)
+AIENUX_SI2_RUNTIME_GATE
+  pillar1_metabd_wx_proof7 PASS admit_mask7=1 neg_rwx_rc=2 neg_mask6_rc=2
+  pillar2_omega_memo PASS miss_val=1008 hit_recompute=0 neg_impure_rc=61
+  pillar3_wattcbf_thermal PASS hw_writes=0 t_mc=46200 neg_overtemp_rc=13
+  pillar4_otkj_replay PASS chain_len=4 ood_rewound=1 neg_tamper_rc=62
+  pillar5_mesh_bind_guard PASS safe_ip_ok=1 neg_wildcard_0000_rc=12
+AIENUX_SI2_RUNTIME: PASS (5/5 pillars, 6/6 neg_ctrls, hw_writes=0)
