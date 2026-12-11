@@ -1,0 +1,318 @@
+note SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+note omrc01_wx_gate.om -- Pure Seeded OM-2 Proof-Carrying W^X memfd Loader (OMRC01 Hard Gate)
+note Zero bypass flags. Compiled-in immutable 32-byte sovereign Ed25519 public key.
+note No code buffer transitions PROT_WRITE -> PROT_EXEC (fchmod 0500, maps_rwx=0) unless
+note accompanied by a valid 512-byte sovereign-signed OMRC01 receipt proving:
+note   - magic + header + zero-pad + SHA-256 seal intact (else fail-closed rc=61)
+note   - sorry_count == 0, axiom_mask <= 7, mutants_killed == mutants_generated >= 1 (else rc=63)
+note   - embedded pubkey == compiled-in sovereign pubkey AND Ed25519 sig valid (else rc=62)
+
+const WX_RC_OK      ulong 0
+const WX_RC_TAMPER  ulong 61
+const WX_RC_SIG     ulong 62
+const WX_RC_MUTANT  ulong 63
+const WX_OMRC_LEN   ulong 512
+
+text wx_sov_pub_hex "20506e90d4de0af6934b1d25ac57b0b8fb64cb1f155e8d17860052a4593bcaac"
+text wx_omrc_magic  "OMRC01"
+text wx_omrc_seal   "OMRC01_SEAL_V1"
+text wx_omrc_sig    "OMRC01_SIG_V1"
+text wx_mfd_name    "omrc_wx_gene"
+text wx_maps_path   "/proc/self/maps"
+
+note Sovereign-signed valid 512B OMRC01 fixture (rsi_breaker_core.omrc, 59/59 mutants killed, 0 sorry)
+text wx_fix_g0 "4f4d524330310000010000000f000000069a3c0a433d48f1bb3872e8ef5635830c621ecd5c00ae6d055fed6f5cf7d5d5faa9cb550720e64b73b0f6402227bacd0c88a69a045b7c98a4441174bb7636bf8f4ee28d47eafbf4b4af5cdba77f2c518cb035a93d249780c62d891a5c80117b60c24fbd2871d32db53a6d5ba2a70b02"
+text wx_fix_g1 "268ffb14fe0524676c1c4cfc76114b647a306c4dd9b171a494f4f5119750e282ec18cab2161c381bf22bb303273618daa5c8533da6595681b9913be731c22ab79cb87a80fdb844913edd2347f3f09a75000000000000000000000000000000000000000000000000000000000000000000000000000000000700000000000000"
+text wx_fix_g2 "3b000000000000003b000000000000001f0000000000000040420f00000000003200000000000000000200000000000000000000000000000000000000000000c586f169de0cf0180000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+text wx_fix_g3 "20506e90d4de0af6934b1d25ac57b0b8fb64cb1f155e8d17860052a4593bcaac471f5ff89d1185065e70561aa804ba4bbeff0433ecaefb7fa95a66b4f61f55f54170d266e608317596447672260f5dacbcbb00b31ca5548c6aa91ed30b5e036f09464b4ae1cc450443a363116cc7eb4673f7f7d0f568ef59cba7aaafb489fc07"
+
+note Cryptographically valid 512B OMRC01 fixture signed by a DIFFERENT Ed25519 key (wrong-pubkey negative control)
+text wx_fix_w0 "4f4d524330310000010000000f00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+text wx_fix_w1 "0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000700000000000000"
+text wx_fix_w2 "3b000000000000003b000000000000001f0000000000000040420f00000000003200000000000000000200000000000000000000000000000000000000000000f433dfc4370df0180000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+text wx_fix_w3 "a162e7f35083d98d7f5ad68c0748a4ca89bcdbb1a27ebee97512f862bf9a1c393a8a039e8e85724ac4d26cbba49b124d8281cba3892e3e92560a9b922a22bbfa4ce34c8c547bce6e43d4eafbe8df5b25e1851ac9ca683248dda49d2743f079c206577943604439a7a8ea82faa8544ca5c02616f01ff5eb7f692d13c325283d03"
+
+global wx_omrc       uchar 512
+global wx_code       uchar 4096
+global wx_maps_buf   uchar 16384
+global wx_grants     ulong 1
+global wx_rwx_found  ulong 1
+
+fn wx_hex_nib c uchar to ulong
+  if and ge c uchar 48 le c uchar 57
+    ret sub ulong c ulong 48
+  end
+  if and ge c uchar 97 le c uchar 102
+    ret add sub ulong c ulong 97 ulong 10
+  end
+  ret ulong 0
+end
+
+fn wx_decode_hex_into_omrc s view uchar * dst_off ulong to void
+  n = div len s ulong 2
+  for i ulong n bound 128
+    hi = wx_hex_nib get s mul i ulong 2
+    lo = wx_hex_nib get s add mul i ulong 2 ulong 1
+    put wx_omrc add dst_off i uchar or shl hi ulong 4 lo
+  end
+end
+
+fn wx_load_fixture which ulong to void
+  if eq which ulong 0
+    wx_decode_hex_into_omrc wx_fix_g0 ulong 0
+    wx_decode_hex_into_omrc wx_fix_g1 ulong 128
+    wx_decode_hex_into_omrc wx_fix_g2 ulong 256
+    wx_decode_hex_into_omrc wx_fix_g3 ulong 384
+  else
+    wx_decode_hex_into_omrc wx_fix_w0 ulong 0
+    wx_decode_hex_into_omrc wx_fix_w1 ulong 128
+    wx_decode_hex_into_omrc wx_fix_w2 ulong 256
+    wx_decode_hex_into_omrc wx_fix_w3 ulong 384
+  end
+end
+
+fn wx_get32 off ulong to ulong
+  acc = ulong 0
+  for i ulong 4 bound 4
+    b = ulong get wx_omrc add off i
+    acc = or acc shl b mul i ulong 8
+  end
+  ret acc
+end
+
+fn wx_get64 off ulong to ulong
+  acc = ulong 0
+  for i ulong 8 bound 8
+    b = ulong get wx_omrc add off i
+    acc = or acc shl b mul i ulong 8
+  end
+  ret acc
+end
+
+fn wx_sha_omrc_seal to void
+  dl = len wx_omrc_seal
+  for i ulong dl bound 32
+    put sh_dat i get wx_omrc_seal i
+  end
+  put sh_dat dl uchar 0
+  base = add dl ulong 1
+  for i ulong 416 bound 416
+    put sh_dat add base i get wx_omrc i
+  end
+  sh_all add base ulong 416
+end
+
+fn wx_verify_omrc_sig to ulong
+  pk = new uchar 32 0
+  mm = new uchar 65536 0
+  sg = new uchar 64 0
+  for i ulong 32 bound 32
+    hi = wx_hex_nib get wx_sov_pub_hex mul i ulong 2
+    lo = wx_hex_nib get wx_sov_pub_hex add mul i ulong 2 ulong 1
+    b = uchar or shl hi ulong 4 lo
+    put pk i b
+    if ne get wx_omrc add ulong 384 i b
+      ret WX_RC_SIG
+    end
+  end
+  sl = len wx_omrc_sig
+  for i ulong sl bound 32
+    put mm i get wx_omrc_sig i
+  end
+  put mm sl uchar 0
+  mbase = add sl ulong 1
+  for i ulong 32 bound 32
+    put mm add mbase i get wx_omrc add ulong 416 i
+  end
+  for i ulong 64 bound 64
+    put sg i get wx_omrc add ulong 448 i
+  end
+  if eq edverify pk mm add mbase ulong 32 sg ulong 0 ulong 0
+    ret WX_RC_SIG
+  end
+  ret WX_RC_OK
+end
+
+fn wx_verify_omrc n ulong to ulong
+  if ne n WX_OMRC_LEN
+    ret WX_RC_TAMPER
+  end
+  for i ulong 6 bound 6
+    if ne get wx_omrc i get wx_omrc_magic i
+      ret WX_RC_TAMPER
+    end
+  end
+  if or ne get wx_omrc 6 uchar 0 ne get wx_omrc 7 uchar 0
+    ret WX_RC_TAMPER
+  end
+  if ne wx_get32 ulong 8 ulong 1
+    ret WX_RC_TAMPER
+  end
+  if ne wx_get32 ulong 12 ulong 15
+    ret WX_RC_TAMPER
+  end
+  for z ulong 56 bound 56
+    if ne get wx_omrc add ulong 328 z uchar 0
+      ret WX_RC_TAMPER
+    end
+  end
+  wx_sha_omrc_seal
+  for i ulong 32 bound 32
+    if ne get wx_omrc add ulong 416 i get sh_dig i
+      ret WX_RC_TAMPER
+    end
+  end
+  if or ne wx_get64 ulong 240 ulong 0 gt wx_get64 ulong 248 ulong 7
+    ret WX_RC_MUTANT
+  end
+  mgen = wx_get64 ulong 256
+  if or eq mgen ulong 0 ne wx_get64 ulong 264 mgen
+    ret WX_RC_MUTANT
+  end
+  ret wx_verify_omrc_sig
+end
+
+fn wx_scan_self_maps_rwx to ulong
+  fd = fopen wx_maps_path 0 len wx_maps_path int 0 int 0
+  if lt fd 0
+    ret ulong 0
+  end
+  rwx = ulong 0
+  done = ulong 0
+  while eq done ulong 0 bound 64
+    k = read int fd wx_maps_buf 0 16384
+    if le k 0
+      done = ulong 1
+    else
+      n = ulong k
+      if ge n ulong 4
+        lim = sub n ulong 3
+        for i ulong lim bound 16384
+          if eq get wx_maps_buf i uchar 32
+            if eq get wx_maps_buf add i 1 uchar 114
+              if eq get wx_maps_buf add i 2 uchar 119
+                if eq get wx_maps_buf add i 3 uchar 120
+                  rwx = add rwx ulong 1
+                end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+  cl = fclose int fd
+  put wx_rwx_found 0 rwx
+  ret rwx
+end
+
+fn wx_load_memfd_gated code_len ulong omrc_len ulong do_exec ulong to ulong
+  mfd = int memfd wx_mfd_name 0 len wx_mfd_name 0
+  if lt mfd 0
+    ret WX_RC_TAMPER
+  end
+  if lt ftrunc mfd 4096 0
+    cl_t = fclose mfd
+    ret WX_RC_TAMPER
+  end
+  h = mapnew mfd 0 4096 3 1
+  if le h 0
+    cl_m = fclose mfd
+    ret WX_RC_TAMPER
+  end
+  note Stage code into PROT_READ|PROT_WRITE memfd (NEVER executable yet): AArch64 ADD X0,X0,X1; RET
+  w0 = mapset h 0 4 ulong 0x8b010000
+  w1 = mapset h 4 4 ulong 0xd65f03c0
+  note Hard OMRC01 gate BEFORE wxseal (mprotect PROT_WRITE -> PROT_EXEC); zero bypass flags!
+  vrc = wx_verify_omrc omrc_len
+  if ne vrc WX_RC_OK
+    dr_rej = mapdrop h
+    cl_rej = fclose mfd
+    ret vrc
+  end
+  note Only after valid sovereign-signed OMRC01 (0 sorry, axioms<=7, 100% mutants killed): transition RW -> RX
+  sr = wxseal h 4096
+  if ne sr 0
+    dr_s = mapdrop h
+    cl_s = fclose mfd
+    ret WX_RC_TAMPER
+  end
+  rwx = wx_scan_self_maps_rwx
+  if ne rwx ulong 0
+    dr_r = mapdrop h
+    cl_r = fclose mfd
+    ret WX_RC_TAMPER
+  end
+  if ne do_exec ulong 0
+    res = wxcall h ulong 20 ulong 22 ulong 0
+    if ne res ulong 42
+      dr_x = mapdrop h
+      cl_x = fclose mfd
+      ret WX_RC_TAMPER
+    end
+  end
+  dr = mapdrop h
+  cl4 = fclose mfd
+  put wx_grants 0 add get wx_grants 0 ulong 1
+  ret WX_RC_OK
+end
+
+fn wx_run_omrc_gate_selftest do_exec ulong to ulong
+  put wx_grants 0 ulong 0
+
+  note 1. Valid sovereign-signed OMRC01 receipt -> PASS (rc=0, wxseal RW->RX, maps_rwx=0, grants=1)
+  wx_load_fixture ulong 0
+  r1 = wx_load_memfd_gated ulong 8 WX_OMRC_LEN do_exec
+  if or ne r1 WX_RC_OK ne get wx_grants 0 ulong 1
+    ret ulong 11
+  end
+
+  note 2. 1-bit tamper on OMRC01 body (byte 200) -> REFUSED BEFORE wxseal/mprotect (rc=61)
+  wx_load_fixture ulong 0
+  put wx_omrc 200 xor get wx_omrc 200 uchar 1
+  r2 = wx_load_memfd_gated ulong 8 WX_OMRC_LEN do_exec
+  if or ne r2 WX_RC_TAMPER ne get wx_grants 0 ulong 1
+    ret ulong 12
+  end
+
+  note 3. Valid Ed25519 signature from WRONG pubkey -> REFUSED BEFORE wxseal/mprotect (rc=62)
+  wx_load_fixture ulong 1
+  r3 = wx_load_memfd_gated ulong 8 WX_OMRC_LEN do_exec
+  if or ne r3 WX_RC_SIG ne get wx_grants 0 ulong 1
+    ret ulong 13
+  end
+
+  note 4. 1-bit tamper on Ed25519 signature (byte 470) -> REFUSED BEFORE wxseal/mprotect (rc=62)
+  wx_load_fixture ulong 0
+  put wx_omrc 470 xor get wx_omrc 470 uchar 1
+  r4 = wx_load_memfd_gated ulong 8 WX_OMRC_LEN do_exec
+  if or ne r4 WX_RC_SIG ne get wx_grants 0 ulong 1
+    ret ulong 14
+  end
+
+  note 5. Surviving mutant (mutants_killed = 58 < 59, seal re-hashed) -> REFUSED BEFORE wxseal/mprotect (rc=63)
+  wx_load_fixture ulong 0
+  put wx_omrc 264 uchar 58
+  wx_sha_omrc_seal
+  for i ulong 32 bound 32
+    put wx_omrc add ulong 416 i get sh_dig i
+  end
+  r5 = wx_load_memfd_gated ulong 8 WX_OMRC_LEN do_exec
+  if or ne r5 WX_RC_MUTANT ne get wx_grants 0 ulong 1
+    ret ulong 15
+  end
+
+  note 6. Non-zero sorry_count = 1 (seal re-hashed) -> REFUSED BEFORE wxseal/mprotect (rc=63)
+  wx_load_fixture ulong 0
+  put wx_omrc 240 uchar 1
+  wx_sha_omrc_seal
+  for i ulong 32 bound 32
+    put wx_omrc add ulong 416 i get sh_dig i
+  end
+  r6 = wx_load_memfd_gated ulong 8 WX_OMRC_LEN do_exec
+  if or ne r6 WX_RC_MUTANT ne get wx_grants 0 ulong 1
+    ret ulong 16
+  end
+
+  ret ulong 0
+end
