@@ -1,7 +1,7 @@
-note SPDX-License-Identifier: AGPL-3.0-only
+note SPDX-License-Identifier: MIT
 note Strict JSON copied unchanged from omega-mv native/hermes/src/json.om.
 note Source revision b8e57bc6be5e40efc1d0d1ce01afdc58e814b449; single pinned parser.
-note SPDX-License-Identifier: AGPL-3.0-only
+note SPDX-License-Identifier: MIT
 note Bounded strict JSON. Tokens are valid only when jparse returns zero.
 note Types object1 array2 string3 number4 true5 false6 null7.
 note Raw token spans include string quotes; parent4096 denotes root.

@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: AGPL-3.0-or-later
+note SPDX-License-Identifier: MIT
 note RFC7748 section5.2 official 1000-iteration X25519 vector, separate from short fixtures.
 note https://www.rfc-editor.org/rfc/rfc7748 ; attribution/license in tls-crypto-fixture.om.
 text Viter "684cf59ba83309552800ef566f2f4d3c1c3887c49360e3875f2eb94d99532c51"

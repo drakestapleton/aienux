@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Host/disposable-QEMU verification only; no device path argument exists.
 set -eu
 cd "$(dirname "$0")/../../.."

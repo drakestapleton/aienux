@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: AGPL-3.0-only
+note SPDX-License-Identifier: MIT
 note TEST ONLY: real API response fixtures captured 2026-10-25, not runtime fallback.
 note Metadata https://api.github.com/repos/aien-dev/allen
 note Commit and contents pin e97222eb82f1ec56e852ba9571786db9ccc5c97a.

@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: Apache-2.0
+note SPDX-License-Identifier: MIT
 note Verification-only hostile caller; never composed into the read-only entrypoint.
 fn main to int
 getmanifest

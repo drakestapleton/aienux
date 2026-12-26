@@ -1,7 +1,7 @@
 # aien-gpu: the Linux host shim for our own GB10 GPU driver (L332 rung 2). Build only; loading it is a
 # coordinator-scheduled window step (docs/GPU_DRIVER.md, evidence/own-gpu-driver/rung2/RUNBOOK.md).
 #   make            the module (needs /lib/modules/$(uname -r)/build)
-#   make tools      aien_gpu_check and aien_gsp_boot (user space; the start-up tool links the AGPL driver core)
+#   make tools      aien_gpu_check and aien_gsp_boot (user space; the start-up tool links the MIT-licensed driver core)
 #   make sim-test   aien_gsp_boot built against the simulated SEC2 + GSP, plain and sanitized, then
 #                   evidence/own-gpu-driver/rung2/window1_sim_test.sh on both
 KDIR ?= /lib/modules/$(shell uname -r)/build

@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+note SPDX-License-Identifier: MIT
 note omrc01_wx_gate.om -- Pure Seeded OM-2 Proof-Carrying W^X memfd Loader (OMRC01 Hard Gate)
 note Zero bypass flags. Compiled-in immutable 32-byte sovereign Ed25519 public key.
 note No code buffer transitions PROT_WRITE -> PROT_EXEC (fchmod 0500, maps_rwx=0) unless

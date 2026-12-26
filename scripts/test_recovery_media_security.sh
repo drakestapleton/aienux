@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Offline SB-02/SB-05 regression: scratch images and throwaway signing keys only.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"

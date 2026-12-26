@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: Apache-2.0
+note SPDX-License-Identifier: MIT
 note Verification-only: an uncertain completion must reject a second read and reopen.
 fn main to int
 getmanifest

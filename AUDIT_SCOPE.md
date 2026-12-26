@@ -120,7 +120,7 @@ DGX Spark is labelled `needs-hardware` and is NOT_RUN here.
 - Vendored C from omega pinned by `omega.lock`.
 - Host tools: gcc, binutils, make, QEMU, AAVMF, swtpm (copilot setup only).
 - No Python, no CUDA, no network fetch in the build (CONTRIBUTING.md).
-- Licence Apache-2.0 (`LICENSE`, `NOTICE`).
+- Licence MIT (`LICENSE`, `NOTICE`).
 
 ## Evidence
 

@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # tools/hwgates/gate.sh: run the hardware-gate register check (hwgates.om) on its fixtures, kill
 # its compiling behavior mutants, then check docs/hardware-gates.tsv, the receipts it cites, and
 # planted-bad copies of it.

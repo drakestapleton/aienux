@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Pure-Omega AienOS Helix gate (ZERO C, ZERO Python, ZERO nvidia.ko, ZERO host firmware touches).
 set -eu
 HERE=$(CDPATH= cd -- "$(dirname "$0")" && pwd)

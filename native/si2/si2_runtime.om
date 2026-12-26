@@ -1,5 +1,5 @@
 om2
-note SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+note SPDX-License-Identifier: MIT
 note native/si2/si2_runtime.om -- Production Sovereign Intelligence 2.0 Runtime Bridge for aienux.
 note Pure seeded OM-2 (zero C, zero libc, zero Python). Unites all 5 SI 2.0 pillars inside aienux:
 note   Pillar 1 (omega-metabd): W^X (0500 RX) & ProofMask == 7 admission guard

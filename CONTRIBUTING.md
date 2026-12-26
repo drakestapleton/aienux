@@ -69,7 +69,7 @@ Report vulnerabilities privately through GitHub's "Report a vulnerability"
 
 ## License
 
-Aienux is licensed under Apache-2.0. By submitting a
+Aienux is licensed under MIT. By submitting a
 contribution you agree that it is licensed under the same terms.
 
 ## Crumbs

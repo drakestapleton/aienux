@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: AGPL-3.0-only
+note SPDX-License-Identifier: MIT
 note Opt-in local-model application for Aienux's Omega firmware environment.
 note Links the existing Allen base/runtime and aien-train's unchanged model/checkpoint/tokenizer.
 note Firmware Boot Services stay active. This is not a standalone-kernel or bare-metal M2 claim.

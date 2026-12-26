@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Qualification only. Compare native Omega to the pinned independent C decoder.
 //
 // Usage: check_local_model EVIDENCE_DIR

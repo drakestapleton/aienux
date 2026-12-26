@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: Apache-2.0
+note SPDX-License-Identifier: MIT
 note Bounded X509/TLS1.3 verifier for api.github.com; RFC5280,5480,5758,8446,9525.
 note Supports uncompressed named P256/P384 and ECDSA-SHA256/P256 or ECDSA-SHA384/P384.
 note No AIA, CRL/OCSP fetching, RSA, SHA1, explicit curves, policy/name constraints or fallback.

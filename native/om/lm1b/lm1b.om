@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: AGPL-3.0-or-later
+note SPDX-License-Identifier: MIT
 note lm1b: Llama-3.2-1B-Instruct Q4_K_M forward pass in seeded Omega (aienux native/om/lm1b, arch#314).
 note TEMPLATE. gen.sh expands the marker lines (GEN_...) into lm1b.om; edit this file, then run gen.sh.
 note Contract v1: fd 3 = model (pread only), fd 0 = request lines, fd 1 = response lines. See README.md.
@@ -183,7 +183,7 @@ text man "gguf 3 147 36\nkv 20 general.architecture 8 5 llama\nkv 12 general.typ
 text tslot "145146144001004003000002008006005007010013012009011017015014016019022021018020026024023025028031030027029035033032034037040039036038044042041043046049048045047053051050052055058057054056062060059061064067066063065071069068070073076075072074080078077079082085084081083089087086088091094093090092098096095097100103102099101107105104106109112111108110116114113115118121120117119125123122124127130129126128134132131133136139138135137143141140142"
 text sha "3f5a22426976ab26cfe84dba63c1d08391717abb1af893e10f1b2968d862dcc1"
 note ---- vendored SHA-256 (benchmarks-mv om/data/sha256.om at 567c5da, unchanged; see README) ----
-note SPDX-License-Identifier: AGPL-3.0-or-later
+note SPDX-License-Identifier: MIT
 note Incremental SHA-256 in native Omega. No runtime library calls.
 note Algorithm and constants checked against Omega seed/atlas/atlas.s2 and src/sha256.c
 note at seed ancestor 29b12760. Those files are references, never build inputs.

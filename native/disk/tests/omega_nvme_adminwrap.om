@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: Apache-2.0
+note SPDX-License-Identifier: MIT
 note Verification-only repeated read-only Identify commands force admin CQ/SQ wrap.
 fn main to int
 getmanifest

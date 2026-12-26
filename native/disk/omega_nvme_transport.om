@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: Apache-2.0
+note SPDX-License-Identifier: MIT
 note Hosted verification transport ONLY. RPC addresses are QEMU guest addresses,
 note not host CPU pointers. The verifier translates byte access, never NVMe commands.
 global packet uchar 24

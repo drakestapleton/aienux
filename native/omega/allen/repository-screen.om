@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: AGPL-3.0-only
+note SPDX-License-Identifier: MIT
 note Repository window over committed Canvas/font API. No platform calls.
 note Inputs ghkey: ASCII r refresh,b back,Tab switch,Enter open,Esc back;
 note 256 up,257 down,258 page up,259 page down,260 left,261 right.

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: MIT
 // Reference-oracle tool for native/om/lm1b: print the pinned manifest of a GGUF file in the
 // exact text form lm1b.om rebuilds at load, using the aienos-infer parser (an independent reader).
 use aienos_infer::{GgmlType, Gguf, Value};

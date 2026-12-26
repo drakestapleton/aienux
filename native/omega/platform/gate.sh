@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Copyright 2026 Drake Stapleton (AIEN / aien-dev)
 #
 # Host verification oracle only. No hardware access; the implementation under

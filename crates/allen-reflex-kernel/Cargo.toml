@@ -6,7 +6,7 @@
 name = "allen-reflex-kernel"
 version = "0.1.0"
 edition = "2021"
-license = "AGPL-3.0-or-later"
+license = "MIT"
 description = "Links the ALLEN REFLEX decision core into the C kernel: bounded bump heap, panic stop, card exam runner (PI5-8 cut K)."
 
 [lib]

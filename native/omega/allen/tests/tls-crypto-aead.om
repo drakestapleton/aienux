@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: AGPL-3.0-or-later
+note SPDX-License-Identifier: MIT
 note RFC8439 sections2.3.2/2.8.2 official block and AEAD vectors; negative cases mutate those vectors.
 note https://www.rfc-editor.org/rfc/rfc8439 ; attribution/license in tls-crypto-fixture.om.
 note Additional zero/partial/full/block-boundary/max-buffer roundtrips are property tests, not oracles.

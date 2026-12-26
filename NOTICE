@@ -2,6 +2,14 @@ AIEN Sovereign Ecosystem (AienOS / Omega / CUDA++ / INTERPLANE)
 Aienux
 Copyright 2024-2026 Drake Stapleton and AIEN Contributors (https://github.com/aien-dev)
 
+Drake Stapleton licenses the first-party software and its accompanying
+documentation in this revision under the MIT License in LICENSE.
+
+This grant covers only rights held by Drake Stapleton. Earlier releases,
+other contributors' rights and separately licensed components retain their
+own terms. Keep their applicable notices. Trademarks, papers, standalone
+proofs, datasets, model weights, recordings and images remain separate.
+
 This product includes software developed as part of the AIEN Sovereign
 Ecosystem (https://www.aienos.com).
 
@@ -25,4 +33,4 @@ Sources, checks and limits are in docs/ALLEN_SKY_SCIENCE.md.
 "AienOS", "Aien", "aienux", "Interplane", "Interplane Strand Exchange",
 "Omega Helix", "Omegese", "HopBot", and "Omega Studio" (TM) are trademarks
 or brand designations of M. Drake Stapleton.
-Section 6 of the Apache License, Version 2.0 does not grant trademark rights.
+The MIT License grants no trademark rights.

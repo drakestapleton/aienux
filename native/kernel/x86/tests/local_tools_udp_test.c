@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // UDP adapter oracle for the local-tools courier path, synthetic result bytes.
 // Real CPL3 execution is covered separately in QEMU (scripts/qemu_ck_local_tools_test.sh).
 //

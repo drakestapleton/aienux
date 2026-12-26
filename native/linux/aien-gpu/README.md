@@ -9,4 +9,4 @@ by mmap of /dev/aien-gpu. `aien_gpu_check.c` is the user-space check for that.
 
 Build: `make` (needs /lib/modules/$(uname -r)/build). Loading it is a coordinator-scheduled window step:
 evidence/own-gpu-driver/rung2/RUNBOOK.md. Licence GPL-2.0-only because a Linux module using GPL-only kernel symbols must
-be; the driver core stays AGPL.
+be; the driver core is MIT.

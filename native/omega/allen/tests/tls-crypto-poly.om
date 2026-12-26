@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: AGPL-3.0-or-later
+note SPDX-License-Identifier: MIT
 note RFC8439 section2.5.2 and Appendix A.3 vectors1,5,6,7,8,9,10,11.
 note https://www.rfc-editor.org/rfc/rfc8439 ; attribution/license in tls-crypto-fixture.om.
 note Internal primitive entry points are used to isolate reduction and final-pad carry bugs.

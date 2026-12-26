@@ -1,4 +1,5 @@
-note SPDX-License-Identifier: AGPL-3.0-or-later
+note SPDX-License-Identifier: MIT
+note MIT covers the first-party fixture support. The RFC code components retain the separate terms below.
 note Shared fixture support, concatenate before exactly one tls-crypto-{sha,x25519,aead,poly}.om.
 note RFC vectors: RFC4231 M.Nystrom (2005 Internet Society), RFC5869 H.Krawczyk/P.Eronen,
 note RFC7748 A.Langley/M.Hamburg/S.Turner, RFC8439 Y.Nir/A.Langley.

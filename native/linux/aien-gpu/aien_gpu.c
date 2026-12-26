@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Linux host shim only: a module that uses Linux GPL-only symbols must be GPLv2. The driver core in native/kernel/gpu stays AGPL. */
+/* Linux host shim only: a module that uses Linux GPL-only symbols must be GPLv2. The driver core in native/kernel/gpu is MIT-licensed. */
 /*
  * aien-gpu: Linux host shim for our own GB10 GPU driver (L332 rung 2, windows 0 and 1).
  *
@@ -22,7 +22,7 @@
  *     clears gone and the info. The lock is static, never re-initialised. arena_mib must be 1..SIZE_MAX >> 20.
  *     sysfs unbind is not offered (suppress_bind_attrs).
  * The start-up logic itself (gpu/gsp_mmio.c, dev/gb10_gsp_boot.c) runs in user space (aien_gsp_boot) over these two
- * ioctls, so the driver core stays AGPL and outside this GPL module. GB10B has no FSP: SEC2 takes the start-up packet.
+ * ioctls, so the MIT-licensed driver core stays outside this GPL module. GB10B has no FSP: SEC2 takes the start-up packet.
  * What comes next (not here): the RPC subset (docs/numeric/DRIVER_FLOOR.md), the channel from
  * gpu/contract/gb10_chan.devc, Omega's typed handles (L202). Each is its own window.
  */

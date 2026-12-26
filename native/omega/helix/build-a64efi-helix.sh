@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Build pure-Omega AArch64 bare-metal EFI image (AIENOS-HELIX-AA64.EFI) strictly inside build/.
 # For QEMU testing only; never touches host firmware or system partitions.
 set -eu

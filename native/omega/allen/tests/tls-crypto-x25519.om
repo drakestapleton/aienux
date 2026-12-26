@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: AGPL-3.0-or-later
+note SPDX-License-Identifier: MIT
 note RFC7748 sections5.2/6.1 official scalar/u/public/shared vectors.
 note https://www.rfc-editor.org/rfc/rfc7748 ; attribution/license in tls-crypto-fixture.om.
 note Negative/metamorphic cases exercise specified clamping, top-bit masking, noncanonical input,

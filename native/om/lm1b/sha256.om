@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: AGPL-3.0-or-later
+note SPDX-License-Identifier: MIT
 note Incremental SHA-256 in native Omega. No runtime library calls.
 note Algorithm and constants checked against Omega seed/atlas/atlas.s2 and src/sha256.c
 note at seed ancestor 29b12760. Those files are references, never build inputs.

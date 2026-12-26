@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: Apache-2.0
+note SPDX-License-Identifier: MIT
 note Spark DSDT resource reader. No AML evaluator, mapping, register access or writes.
 note Single consumer; transport supplies an acknowledged READ, never an arbitrary address.
 note State: pending,sequence,space,address,bits,raw,valid,last-sequence.

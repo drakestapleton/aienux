@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: AGPL-3.0-or-later
+note SPDX-License-Identifier: MIT
 note Allen bounded TLS cryptography. Concatenate vendor/sha256-core.om before this unit.
 note SHA256 reuses the existing first-party core and its provenance/license unchanged.
 note X25519 follows RFC7748 sections 5/6 and native/net/x25519.c's Montgomery ladder.

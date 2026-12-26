@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: Apache-2.0
+note SPDX-License-Identifier: MIT
 note Pure seeded Omega (OM-1) AienOS Helix Runtime (ZERO C, ZERO Python, ZERO CUDA, ZERO nvidia.ko).
 note Composes Allen pure-Omega state machine (base.om + runtime.om) with live Omega Helix
 note GB20B GPU inference directly over /dev/aien-gpu via execprog.

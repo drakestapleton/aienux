@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: Apache-2.0
+note SPDX-License-Identifier: MIT
 note Pure seeded Omega AArch64 bare-metal EFI self-check (target a64efi, ZERO C).
 note Verifies GB20B GPU policy units (ident + gmmu + gb20b_policy) and Allen state machine
 note inside virtual QEMU firmware via ConOut (efi 13). Staged strictly in build/ only.

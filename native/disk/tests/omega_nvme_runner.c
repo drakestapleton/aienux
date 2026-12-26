@@ -1,4 +1,4 @@
-/* SPDX-License-Identifier: Apache-2.0
+/* SPDX-License-Identifier: MIT
  * Verification-only byte transport and existing C model/oracle, not a driver.
  * Never accepts a block device. QEMU runs stopped with a disposable regular image.
  */

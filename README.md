@@ -134,4 +134,4 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Good places to start are issues l
 
 ## License
 
-Licensed under the Apache License, Version 2.0 (Apache-2.0). See [LICENSE](LICENSE) and [NOTICE](NOTICE). Contact: aien@aienos.com.
+Licensed under the [MIT License](LICENSE). See [LICENSE](LICENSE) and [NOTICE](NOTICE). Contact: aien@aienos.com.

@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: AGPL-3.0-only
+note SPDX-License-Identifier: MIT
 note Compose committed gate core + github.om + repository-screen.om + check.om
 note + github-fixtures.om + this file. Exit0 means every behavioral assertion passed.
 note Fixtures never enter production composition. Network/TLS are not tested here.

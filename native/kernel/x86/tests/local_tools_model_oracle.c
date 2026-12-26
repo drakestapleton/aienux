@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: MIT
 // Test oracle only: a loopback model server that checks each local-tool result
 // coming back from the courier before it picks the next call.
 //

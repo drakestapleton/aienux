@@ -1,4 +1,4 @@
-note SPDX-License-Identifier: Apache-2.0
+note SPDX-License-Identifier: MIT
 note Copyright 2026 Drake Stapleton
 note Bounded read-only NVMe protocol engine. Host transport is separately composed.
 note Queue depth 16, one outstanding command, two aligned PRP pages maximum.
