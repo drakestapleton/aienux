@@ -14,7 +14,7 @@ before the person sees it moving, and how to undo each part.
    for an AI service), each asked once and only when needed.
 2. **Nothing manual that the machine can discover.** No device lists to tick, no driver names, no disk layouts, no
    model file paths, no port numbers.
-3. **Plain words.** No product names of my own parts on the screen (no "Aienux", "Interplane", "Store", "contract",
+3. **Plain words.** No product names of my own parts on the screen (no "Aienux", "Forge", "Store", "contract",
    "kernel"). Hardware is named by what it does first ("Graphics", "Screen", "Network"), then its maker's name.
    No marketing words: no "blazing", "seamless", "revolutionary", "magic". No exclamation marks.
 4. **One thing at a time, in the middle of the screen.** Allen's look (night sky, Allen as light in the centre, one
@@ -137,7 +137,7 @@ Then, if anything is on the network:
 > Also nearby: [2] other AienOS computers, [a printer]
 
 - **What happens underneath:** PCI, USB, ACPI, disks, displays (modes and refresh rates from the monitor's own
-  description), processors and their kinds, and the network (other AienOS machines by Interplane discovery, L263;
+  description), processors and their kinds, and the network (other AienOS machines by the forge discovery, L263;
   printers and storage later). In a window, the host launcher also hands in what the host has (its real graphics
   card, its installed AI models and running model servers, section 4 of L267's brief).
 - **Not found / not working** lines are said plainly: "Wi-Fi: found, I don't have a way to drive it yet. I'll build
@@ -307,7 +307,7 @@ meet and measure; they are not measurements. Each build reports its observed tim
 ## 6. Open questions (answer by ledger note on L266)
 
 1. L267: does the wizard need words for a machine with no keyboard at all (Spark headless)? Draft answer: the
-   wizard runs on the screen if one exists, else it waits for the first Interplane peer to open Allen's window for
+   wizard runs on the screen if one exists, else it waits for the first Forge peer to open Allen's window for
    this machine.
 2. L268: the exact state words in screen 8: are six enough?
 3. L260: the installed (not live) undo path, row "Native, installed".

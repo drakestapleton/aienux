@@ -1,4 +1,4 @@
-AIEN Sovereign Ecosystem (AienOS / Omega / CUDA++ / INTERPLANE)
+AIEN Sovereign Ecosystem (AienOS / Omega / CUDA++)
 Aienux
 Copyright 2024-2026 Drake Stapleton and AIEN Contributors (https://github.com/aien-dev)
 
@@ -14,7 +14,7 @@ This product includes software developed as part of the AIEN Sovereign
 Ecosystem (https://www.aienos.com).
 
 The Omega language (omega-mv), CUDA++ GPU toolchain (CUDApp), Aienux kernel,
-INTERPLANE protocol, and FORGE realization layer (physics-mv) are foundational
+and FORGE realization layer (physics-mv) are foundational
 components designed and architected by Drake Stapleton.
 
 Lead Architect: Drake Stapleton <drake@aienos.com>
@@ -30,7 +30,7 @@ Data compiled into Allen's night sky (native/kernel/ui/sky_data.c), with credits
 - GWTC-1 sky map of GW150914: LIGO Scientific Collaboration and Virgo Collaboration, LIGO-P1800381-v7.
 Sources, checks and limits are in docs/ALLEN_SKY_SCIENCE.md.
 
-"AienOS", "Aien", "aienux", "Interplane", "Interplane Strand Exchange",
+"AienOS", "Aien", "aienux",
 "Omega Helix", "Omegese", "HopBot", and "Omega Studio" (TM) are trademarks
 or brand designations of M. Drake Stapleton.
 The MIT License grants no trademark rights.
