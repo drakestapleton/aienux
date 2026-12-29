@@ -52,7 +52,7 @@ static void view_ok(const sw_wizard *w, const char *where)
         texts[n++] = v->line[i];
     for (unsigned i = 0; i < v->nchoice; i++)
         texts[n++] = v->choice[i];
-    static const char *const banned[] = {"Aienux", "Interplane", "Store", "contract", "kernel", "!", "blazing",
+    static const char *const banned[] = {"Aienux", "Forge", "Store", "contract", "kernel", "!", "blazing",
                                          "seamless", "magic", 0};
     for (unsigned i = 0; i < n; i++) {
         for (const char *p = texts[i]; *p; p++)

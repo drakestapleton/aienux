@@ -46,9 +46,9 @@ https://github.com/aien-dev/aien-yardsticks.git | 4 | 6c66814788b55163e1867fe9c3
 https://github.com/aien-dev/readings-window.git | 17 | c1e03543fb256ff7e2a9f077541ebba36c106aa4
 https://github.com/aien-dev/pi-register.git | 10 | f65a67ac86451939b8e2b5e924f8f9e572b81eb9
 https://github.com/aien-dev/agent-archive.git | 11 | 3211d0b88de2f6f40f0cbf9d5e48ffd78410fb30
-https://github.com/aien-dev/interplane-mv.git | 110 | 1de1b0065b2e667d8d7a23ffc3d75aeb65bf864b
+https://github.com/aien-dev (retired repository) | 110 | 1de1b0065b2e667d8d7a23ffc3d75aeb65bf864b
 https://github.com/aien-dev/odysseus.git | 20 | 934d23c0be29c9721385f34565c0ae2cbd60da04
-https://github.com/aien-dev/interplane.io.git | 9 | 62d5b27beea12c8fb75d266ffc456304af1768ae
+https://github.com/aien-dev (retired repository) | 9 | 62d5b27beea12c8fb75d266ffc456304af1768ae
 https://github.com/aien-dev/aien-receipts.git | 11 | 89e3c8d85e7070492e494db6b4de69f0297528d3
 https://github.com/aien-dev/rpi5-uefi.git | 2 | 
 https://github.com/aien-dev/arm-trusted-firmware.git | 2 | 
